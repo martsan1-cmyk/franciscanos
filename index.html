@@ -561,8 +561,8 @@
   let idleT;
   function wake(){ document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add("idle"), 5000); }
   function hideBar(){ clearTimeout(idleT); document.body.classList.add("idle"); }
-  document.body.classList.add("idle");
-  ["pointermove", "pointerdown", "input", "focusin"].forEach(t => $("bar").addEventListener(t, () => { if (!document.body.classList.contains("idle")) wake(); }));
+  addEventListener("pointermove", wake);
+  ["pointerdown", "input", "focusin"].forEach(t => $("bar").addEventListener(t, wake));
   let cursorT;
   addEventListener("mousemove", () => { document.body.classList.remove("nocursor"); clearTimeout(cursorT); cursorT = setTimeout(() => document.body.classList.add("nocursor"), 3500); });
 
